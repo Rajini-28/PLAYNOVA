@@ -1,0 +1,652 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Logic Lab | PLAYNOVA</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Nunito', sans-serif;
+    color: #f3f8ff;
+    background:
+        radial-gradient(circle at 15% 15%, #123b61 0, transparent 35%),
+        radial-gradient(circle at 85% 85%, #17265a 0, transparent 35%),
+        #071326;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.game-shell {
+    width: 100%;
+    max-width: 760px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    gap: 12px;
+}
+
+.logo {
+    color: #53e9e0;
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.home {
+    color: #c8e9f6;
+    text-decoration: none;
+    border: 1px solid #31516e;
+    padding: 9px 17px;
+    border-radius: 30px;
+    font-weight: 800;
+}
+
+.home:hover {
+    background: #163451;
+}
+
+.game-card {
+    background: rgba(16, 35, 62, 0.88);
+    border: 1px solid rgba(89, 218, 226, 0.25);
+    border-radius: 28px;
+    padding: 32px;
+    box-shadow: 0 20px 70px rgba(0,0,0,0.35);
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.heading .emoji {
+    font-size: 45px;
+    margin-bottom: 8px;
+}
+
+.heading h1 {
+    font-size: clamp(28px, 5vw, 39px);
+    font-weight: 900;
+}
+
+.heading p {
+    color: #9dbbd0;
+    margin-top: 5px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 23px;
+}
+
+.stat {
+    background: #0b1b32;
+    border: 1px solid #234363;
+    border-radius: 15px;
+    text-align: center;
+    padding: 13px 5px;
+}
+
+.stat small {
+    display: block;
+    color: #8faec4;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.stat strong {
+    display: block;
+    color: #55e9df;
+    font-size: 21px;
+    margin-top: 3px;
+}
+
+.stage-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    color: #b9d3e4;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.stars {
+    color: #52677c;
+    font-size: 21px;
+    letter-spacing: 4px;
+}
+
+.stars span.earned {
+    color: #ffd76a;
+}
+
+.progress-track {
+    height: 10px;
+    background: #071326;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 27px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #36d8d5, #8a9cff);
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+.level-label {
+    color: #5ee8df;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.question {
+    font-size: clamp(19px, 4vw, 25px);
+    line-height: 1.5;
+    font-weight: 900;
+    text-align: center;
+    margin-bottom: 23px;
+}
+
+.options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.option {
+    border: 1px solid #315779;
+    background: #102844;
+    color: #e8f5ff;
+    padding: 16px 10px;
+    border-radius: 14px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.2s;
+    min-height: 60px;
+}
+
+.option:hover:not(:disabled) {
+    border-color: #50e6dc;
+    background: #173d58;
+    transform: translateY(-2px);
+}
+
+.option:disabled {
+    cursor: default;
+    opacity: 0.9;
+}
+
+.option.correct {
+    background: #124b43;
+    border-color: #42e5a4;
+    color: #8bffd1;
+}
+
+.option.wrong {
+    background: #542c3b;
+    border-color: #ff7188;
+    color: #ffb0bc;
+}
+
+.actions {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.hint-btn {
+    border: 1px solid #7c74c8;
+    color: #d9d3ff;
+    background: #29254d;
+    padding: 11px 22px;
+    border-radius: 25px;
+    font-family: inherit;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+.hint-btn:hover {
+    background: #3b356a;
+}
+
+.message {
+    text-align: center;
+    min-height: 65px;
+    padding-top: 18px;
+    color: #b9d7e9;
+    line-height: 1.5;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.message.good {
+    color: #70f5bd;
+}
+
+.message.bad {
+    color: #ff9aa9;
+}
+
+.overlay {
+    display: none;
+    text-align: center;
+    padding: 28px 10px 5px;
+}
+
+.overlay.show {
+    display: block;
+}
+
+.overlay .result-emoji {
+    font-size: 55px;
+    margin-bottom: 10px;
+}
+
+.overlay h2 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.overlay p {
+    color: #b4cddd;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.primary-btn {
+    border: none;
+    background: linear-gradient(100deg, #35dcd5, #719bff);
+    color: #071326;
+    padding: 13px 28px;
+    border-radius: 30px;
+    font-family: inherit;
+    font-weight: 900;
+    font-size: 15px;
+    cursor: pointer;
+    margin: 5px;
+}
+
+.primary-btn:hover {
+    transform: translateY(-2px);
+}
+
+.hidden {
+    display: none !important;
+}
+
+@media(max-width: 520px) {
+    body { padding: 13px; }
+    .game-card { padding: 22px 15px; }
+    .options { grid-template-columns: 1fr; }
+    .stats { gap: 7px; }
+    .stat strong { font-size: 18px; }
+}
+</style>
+</head>
+
+<body>
+<div class="game-shell">
+
+    <div class="topbar">
+        <div class="logo">✦ PLAYNOVA</div>
+        <a class="home" href="../../index.html#games">← Home</a>
+    </div>
+
+    <main class="game-card">
+
+        <div class="heading">
+            <div class="emoji">🧠</div>
+            <h1>Logic Lab</h1>
+            <p>Think smart. Solve the mystery. Level up!</p>
+        </div>
+
+        <div id="gameArea">
+
+            <div class="stats">
+                <div class="stat">
+                    <small>Level</small>
+                    <strong id="levelStat">1 / 9</strong>
+                </div>
+                <div class="stat">
+                    <small>Score</small>
+                    <strong id="scoreStat">0</strong>
+                </div>
+                <div class="stat">
+                    <small>Best</small>
+                    <strong id="bestStat">0</strong>
+                </div>
+            </div>
+
+            <div class="stage-row">
+                <span id="stageName">BEGINNER STAGE</span>
+                <div class="stars" id="stars">
+                    <span id="star1">★</span>
+                    <span id="star2">★</span>
+                    <span id="star3">★</span>
+                </div>
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <div class="level-label" id="levelLabel">LEVEL 01</div>
+
+            <div class="question" id="question">
+                Ready to test your logic?
+            </div>
+
+            <div class="options" id="options"></div>
+
+            <div class="actions">
+                <button class="hint-btn" id="hintBtn">💡 Show Hint (-5 points)</button>
+            </div>
+
+            <div class="message" id="message">
+                Choose the correct answer to continue.
+            </div>
+
+        </div>
+
+        <div class="overlay" id="overlay">
+            <div class="result-emoji" id="resultEmoji">🏆</div>
+            <h2 id="resultTitle">Mission Complete!</h2>
+            <p id="resultText"></p>
+            <button class="primary-btn" id="retryBtn">↻ Play Again</button>
+            <a href="../../index.html#games">
+                <button class="primary-btn">⌂ Back to Home</button>
+            </a>
+        </div>
+
+    </main>
+</div>
+
+<script>
+const questions = [
+    {
+        question: "Find the next number in the pattern:<br><span style='color:#5ee8df'>2, 4, 6, 8, ?</span>",
+        options: ["9", "10", "12", "14"],
+        answer: "10",
+        hint: "Each number increases by 2.",
+        explanation: "Correct! The pattern adds 2 each time. The next number is 10."
+    },
+    {
+        question: "Which one does NOT belong with the others?",
+        options: ["Square", "Triangle", "Circle", "Cube"],
+        answer: "Cube",
+        hint: "Think about which shape has three dimensions.",
+        explanation: "Correct! A cube is 3D. The other shapes are flat 2D shapes."
+    },
+    {
+        question: "All Bloops are Razzies. All Razzies are Lazzies. Are all Bloops Lazzies?",
+        options: ["Yes", "No", "Sometimes", "Cannot tell"],
+        answer: "Yes",
+        hint: "Follow the two statements like a chain.",
+        explanation: "Correct! If Bloops belong to Razzies, and Razzies belong to Lazzies, Bloops must also be Lazzies."
+    },
+    {
+        question: "What comes next?<br><span style='color:#5ee8df'>3, 6, 12, 24, ?</span>",
+        options: ["36", "42", "48", "54"],
+        answer: "48",
+        hint: "Look at how each number changes to the next.",
+        explanation: "Correct! Every number is multiplied by 2. 24 × 2 = 48."
+    },
+    {
+        question: "Ana is older than Ben. Ben is older than Cara. Who is the youngest?",
+        options: ["Ana", "Ben", "Cara", "All are equal"],
+        answer: "Cara",
+        hint: "Arrange them from oldest to youngest.",
+        explanation: "Correct! Ana is older than Ben, and Ben is older than Cara. So Cara is the youngest."
+    },
+    {
+        question: "If yesterday was Monday, what day is tomorrow?",
+        options: ["Tuesday", "Wednesday", "Thursday", "Sunday"],
+        answer: "Wednesday",
+        hint: "First identify today's day.",
+        explanation: "Correct! If yesterday was Monday, today is Tuesday and tomorrow is Wednesday."
+    },
+    {
+        question: "5 machines make 5 toys in 5 minutes. How long will 100 machines take to make 100 toys?",
+        options: ["100 minutes", "50 minutes", "5 minutes", "1 minute"],
+        answer: "5 minutes",
+        hint: "Each machine makes one toy in the same amount of time.",
+        explanation: "Correct! Each machine makes one toy in 5 minutes. So 100 machines make 100 toys in 5 minutes."
+    },
+    {
+        question: "A farmer had 17 sheep. All but 9 ran away. How many sheep remain?",
+        options: ["8", "9", "17", "0"],
+        answer: "9",
+        hint: "The words 'all but 9' tell you how many did not run away.",
+        explanation: "Correct! All except 9 ran away, so 9 sheep remain."
+    },
+    {
+        question: "A family has two fathers and two sons, but there are only three people. Who are they?",
+        options: [
+            "Three brothers",
+            "Grandfather, father and son",
+            "Two fathers and a friend",
+            "A father and two uncles"
+        ],
+        answer: "Grandfather, father and son",
+        hint: "One person can be both a son and a father.",
+        explanation: "Brilliant! The grandfather is a father, the middle person is both a son and a father, and the youngest is a son."
+    }
+];
+
+let currentLevel = 0;
+let score = 0;
+let locked = false;
+let hintUsed = false;
+let best = Number(localStorage.getItem("logicLabBest")) || 0;
+
+const levelStat = document.getElementById("levelStat");
+const scoreStat = document.getElementById("scoreStat");
+const bestStat = document.getElementById("bestStat");
+const stageName = document.getElementById("stageName");
+const progressFill = document.getElementById("progressFill");
+const levelLabel = document.getElementById("levelLabel");
+const questionBox = document.getElementById("question");
+const optionsBox = document.getElementById("options");
+const message = document.getElementById("message");
+const hintBtn = document.getElementById("hintBtn");
+const overlay = document.getElementById("overlay");
+const gameArea = document.getElementById("gameArea");
+
+bestStat.textContent = best;
+
+function getStage(level) {
+    if (level <= 3) return "BEGINNER STAGE";
+    if (level <= 6) return "INTERMEDIATE STAGE";
+    return "EXPERT STAGE";
+}
+
+function updateStats() {
+    levelStat.textContent = `${currentLevel + 1} / 9`;
+    scoreStat.textContent = score;
+    bestStat.textContent = best;
+    stageName.textContent = getStage(currentLevel + 1);
+    progressFill.style.width = `${(currentLevel / 9) * 100}%`;
+
+    const completedStars = Math.floor(currentLevel / 3);
+
+    for (let i = 1; i <= 3; i++) {
+        document.getElementById("star" + i).classList.toggle(
+            "earned",
+            i <= completedStars
+        );
+    }
+}
+
+function showQuestion() {
+    locked = false;
+    hintUsed = false;
+
+    const item = questions[currentLevel];
+
+    updateStats();
+
+    levelLabel.textContent = `LEVEL ${String(currentLevel + 1).padStart(2, "0")}`;
+    questionBox.innerHTML = item.question;
+    optionsBox.innerHTML = "";
+    message.textContent = "Choose the correct answer to continue.";
+    message.className = "message";
+    hintBtn.disabled = false;
+    hintBtn.style.opacity = "1";
+
+    item.options.forEach(option => {
+        const button = document.createElement("button");
+        button.className = "option";
+        button.textContent = option;
+
+        button.addEventListener("click", () => checkAnswer(button, option));
+
+        optionsBox.appendChild(button);
+    });
+}
+
+function checkAnswer(button, selected) {
+    if (locked) return;
+
+    locked = true;
+
+    const item = questions[currentLevel];
+    const allButtons = optionsBox.querySelectorAll(".option");
+
+    allButtons.forEach(btn => {
+        btn.disabled = true;
+
+        if (btn.textContent === item.answer) {
+            btn.classList.add("correct");
+        }
+    });
+
+    if (selected === item.answer) {
+        const points = currentLevel < 3 ? 10 : currentLevel < 6 ? 20 : 30;
+        score += points;
+
+        message.innerHTML = `✓ Correct! +${points} points<br>${item.explanation}`;
+        message.className = "message good";
+
+        if (score > best) {
+            best = score;
+            localStorage.setItem("logicLabBest", best);
+        }
+
+        updateStats();
+
+        setTimeout(() => {
+            currentLevel++;
+
+            if (currentLevel >= 9) {
+                completeGame();
+            } else {
+                showQuestion();
+            }
+        }, 1700);
+
+    } else {
+        button.classList.add("wrong");
+        message.innerHTML = `✗ Not quite!<br>${item.explanation}`;
+        message.className = "message bad";
+
+        setTimeout(() => {
+            finishGame(false);
+        }, 1900);
+    }
+}
+
+hintBtn.addEventListener("click", () => {
+    if (locked || hintUsed) return;
+
+    hintUsed = true;
+    score = Math.max(0, score - 5);
+
+    message.textContent = "💡 Hint: " + questions[currentLevel].hint;
+    message.className = "message";
+    hintBtn.disabled = true;
+    hintBtn.style.opacity = "0.5";
+
+    updateStats();
+});
+
+function finishGame(won) {
+    gameArea.classList.add("hidden");
+    overlay.classList.add("show");
+
+    document.getElementById("resultEmoji").textContent = "💫";
+    document.getElementById("resultTitle").textContent = "Mission Over!";
+    document.getElementById("resultText").innerHTML =
+        `You reached Level ${currentLevel + 1}.<br>` +
+        `Final Score: <strong style="color:#5ee8df">${score}</strong><br>` +
+        `Best Score: <strong style="color:#ffd76a">${best}</strong><br>` +
+        `Every puzzle makes you smarter. Try again!`;
+}
+
+function completeGame() {
+    progressFill.style.width = "100%";
+    levelStat.textContent = "9 / 9";
+    stageName.textContent = "ALL STAGES COMPLETE";
+
+    for (let i = 1; i <= 3; i++) {
+        document.getElementById("star" + i).classList.add("earned");
+    }
+
+    gameArea.classList.add("hidden");
+    overlay.classList.add("show");
+
+    document.getElementById("resultEmoji").textContent = "🏆";
+    document.getElementById("resultTitle").textContent = "Logic Master!";
+    document.getElementById("resultText").innerHTML =
+        `Amazing! You completed all 9 levels!<br>` +
+        `Final Score: <strong style="color:#5ee8df">${score}</strong><br>` +
+        `Best Score: <strong style="color:#ffd76a">${best}</strong><br>` +
+        `You are officially a PLAYNOVA Logic Master!`;
+}
+
+function startGame() {
+    currentLevel = 0;
+    score = 0;
+    locked = false;
+
+    overlay.classList.remove("show");
+    gameArea.classList.remove("hidden");
+
+    bestStat.textContent = best;
+    showQuestion();
+}
+
+document.getElementById("retryBtn").addEventListener("click", startGame);
+
+startGame();
+</script>
+    <script src="../../player-tracker.js"></script>
+</body>
+</html>
