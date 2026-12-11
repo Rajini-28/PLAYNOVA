@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prism Pop | PLAYNOVA</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:radial-gradient(circle at 15% 10%,#16456a,transparent 35%),radial-gradient(circle at 85% 90%,#30245d,transparent 35%),#071326;color:#f4f8ff;font-family:Nunito,sans-serif;padding:22px;display:grid;place-items:center}
+.shell{width:100%;max-width:680px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.logo{color:#5be9df;font-size:22px;font-weight:900;letter-spacing:2px}
+a{color:#c8e9f6;text-decoration:none;border:1px solid #31516e;padding:9px 16px;border-radius:25px;font-weight:800}
+.card{background:#10233eef;border:1px solid #315779;border-radius:25px;padding:27px;box-shadow:0 20px 60px #0006}
+h1{text-align:center;font-size:clamp(27px,5vw,38px)}
+.sub{text-align:center;color:#a9c5d9;margin:5px 0 22px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
+.stat{background:#091a30;border:1px solid #294563;border-radius:13px;text-align:center;padding:10px}
+.stat small{display:block;color:#91aec4;font-size:11px;font-weight:900}
+.stat strong{display:block;color:#5be9df;font-size:20px}
+.stage{display:flex;justify-content:space-between;color:#c5d9e8;font-size:13px;font-weight:900;margin-bottom:8px}
+.stars{color:#53677b;letter-spacing:3px;font-size:20px}
+.earned{color:#ffd76a}
+.track{height:9px;background:#071326;border-radius:20px;overflow:hidden;margin-bottom:20px}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#36d8d5,#9d8cff);transition:.3s}
+.target{text-align:center;padding:17px;border-radius:16px;background:#091a30;border:1px solid #294563;margin-bottom:18px}
+.target small{display:block;color:#a9c5d9;font-weight:800}
+.target strong{font-size:25px;display:block;margin-top:4px}
+.board{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;max-width:440px;margin:auto}
+.gem{aspect-ratio:1;border:2px solid #ffffff30;border-radius:50%;cursor:pointer;transition:.18s;box-shadow:inset 0 3px 10px #fff5,0 5px 12px #0005}
+.gem:hover{transform:scale(1.1)}
+.gem.popped{transform:scale(0);opacity:0;pointer-events:none}
+.gem.hint{outline:3px solid white;outline-offset:3px}
+.message{text-align:center;min-height:45px;padding:15px 0 5px;color:#b9d7e9;font-weight:800;font-size:14px}
+.controls{text-align:center;margin-top:12px}
+.action{border:1px solid #7c74c8;background:#29254d;color:#e4ddff;padding:10px 18px;border-radius:25px;font:800 14px Nunito;cursor:pointer;margin:4px}
+.overlay{display:none;text-align:center;padding:25px 5px}
+.overlay.show{display:block}
+.overlay h2{font-size:30px;margin-bottom:12px}
+.overlay p{color:#b9d7e9;line-height:1.8;margin-bottom:15px}
+.primary{background:linear-gradient(100deg,#35dcd5,#9d8cff);color:#071326;border:0;padding:12px 23px;border-radius:25px;font:900 15px Nunito;cursor:pointer;margin:5px}
+@media(max-width:480px){body{padding:12px}.card{padding:18px 12px}.board{gap:7px}.stats{gap:6px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<div class="top"><div class="logo">✦ PLAYNOVA</div><a href="../../index.html#games">← Home</a></div>
+<main class="card">
+<h1>🌈 Prism Pop</h1>
+<p class="sub">Find your colour. Pop your way to victory!</p>
+<div id="gameArea">
+<div class="stats">
+<div class="stat"><small>LEVEL</small><strong id="level">1 / 9</strong></div>
+<div class="stat"><small>SCORE</small><strong id="score">0</strong></div>
+<div class="stat"><small>TIME</small><strong id="time">30s</strong></div>
+</div>
+<div class="stage"><span id="stage">BEGINNER STAGE</span><span class="stars" id="stars">★★★</span></div>
+<div class="track"><div class="fill" id="fill"></div></div>
+<div class="target"><small>POP THIS COLOUR</small><strong id="target">🔵 BLUE</strong><small id="goal">0 / 8 crystals</small></div>
+<div class="board" id="board"></div>
+<div class="message" id="message">Tap only the crystals matching the target colour!</div>
+<div class="controls"><button class="action" id="hint">💡 Hint (-5 points)</button></div>
+</div>
+<div class="overlay" id="end">
+<div style="font-size:55px" id="endIcon">🏆</div>
+<h2 id="endTitle">Prism Champion!</h2>
+<p id="endText"></p>
+<button class="primary" id="again">Play Again</button>
+<a href="../../index.html#games">Back to Home</a>
+</div>
+</main>
+</div>
+<script>
+const colors=[
+ {name:"BLUE",emoji:"🔵",color:"#268cff"},
+ {name:"PURPLE",emoji:"💜",color:"#a36bff"},
+ {name:"GREEN",emoji:"💚",color:"#29d68a"},
+ {name:"RED",emoji:"❤️",color:"#ff5c79"},
+ {name:"YELLOW",emoji:"💛",color:"#ffc94d"},
+ {name:"CYAN",emoji:"🩵",color:"#42dbe8"}
+];
+const goals=[8,10,12,14,16,18,20,22,24];
+let level=0,score=0,popped=0,timeLeft=30,best=Number(localStorage.getItem("prismPopBest"))||0;
+let timer=null,locked=false,hintUsed=false;
+const board=document.getElementById("board");
+document.getElementById("best");
+function stage(){return level<3?"BEGINNER STAGE":level<6?"INTERMEDIATE STAGE":"EXPERT STAGE"}
+function points(){return level<3?10:level<6?20:30}
+function update(){
+ document.getElementById("level").textContent=(level+1)+" / 9";
+ document.getElementById("score").textContent=score;
+ document.getElementById("stage").textContent=stage();
+ document.getElementById("fill").style.width=(level/9*100)+"%";
+ document.getElementById("goal").textContent=`${popped} / ${goals[level]} crystals`;
+ document.getElementById("stars").innerHTML=[1,2,3].map(n=>`<span class="${n<=Math.floor(level/3)?"earned":""}">★</span>`).join("");
+}
+function makeBoard(){
+ board.innerHTML="";
+ for(let i=0;i<36;i++){
+  const color=Math.floor(Math.random()*colors.length);
+  const b=document.createElement("button");
+  b.className="gem";
+  b.style.background=colors[color].color;
+  b.dataset.color=color;
+  b.setAttribute("aria-label",colors[color].name+" crystal");
+  b.onclick=()=>pop(b);
+  board.appendChild(b);
+ }
+}
+function startTimer(){
+ clearInterval(timer);
+ timeLeft=level<3?30:level<6?25:22;
+ document.getElementById("time").textContent=timeLeft+"s";
+ timer=setInterval(()=>{
+  timeLeft--;
+  document.getElementById("time").textContent=timeLeft+"s";
+  if(timeLeft<=0){clearInterval(timer);finish(false);}
+ },1000);
+}
+function startLevel(){
+ locked=false;popped=0;hintUsed=false;
+ const targetIndex=(level*2+1)%colors.length;
+ window.targetIndex=targetIndex;
+ document.getElementById("target").textContent=colors[targetIndex].emoji+" "+colors[targetIndex].name;
+ makeBoard();update();startTimer();
+ document.getElementById("message").textContent="Tap only the matching crystals. Wrong colours cost time!";
+}
+function pop(button){
+ if(locked||button.classList.contains("popped"))return;
+ if(Number(button.dataset.color)===window.targetIndex){
+  button.classList.add("popped");popped++;
+  score+=points();
+  if(score>best){best=score;localStorage.setItem("prismPopBest",best)}
+  update();
+  document.getElementById("message").textContent="✨ Perfect match! Keep going!";
+  if(popped>=goals[level]){
+   locked=true;clearInterval(timer);
+   document.getElementById("message").textContent="Level complete! Get ready for the next colour.";
+   if(level===8){finish(true);return}
+   setTimeout(()=>{level++;startLevel()},1100);
+  }
+ }else{
+  timeLeft=Math.max(0,timeLeft-2);
+  document.getElementById("time").textContent=timeLeft+"s";
+  document.getElementById("message").textContent="Oops! Wrong colour. You lost 2 seconds.";
+  if(timeLeft<=0){clearInterval(timer);finish(false)}
+ }
+}
+document.getElementById("hint").onclick=()=>{
+ if(locked||hintUsed)return;
+ if(score<5){document.getElementById("message").textContent="You need 5 points to use a hint.";return}
+ score-=5;hintUsed=true;update();
+ const match=[...board.children].find(b=>Number(b.dataset.color)===window.targetIndex&&!b.classList.contains("popped"));
+ if(match){match.classList.add("hint");setTimeout(()=>match.classList.remove("hint"),1800)}
+ document.getElementById("message").textContent="💡 Follow the glowing crystal!";
+};
+function finish(won){
+ clearInterval(timer);locked=true;
+ document.getElementById("gameArea").style.display="none";
+ document.getElementById("end").classList.add("show");
+ document.getElementById("endIcon").textContent=won?"🏆":"⏰";
+ document.getElementById("endTitle").textContent=won?"Prism Champion!":"Time's Up!";
+ document.getElementById("endText").innerHTML=won?`All 9 levels completed!<br>Score: <b>${score}</b><br>Best: <b>${best}</b>`:`You reached Level ${level+1}.<br>Score: <b>${score}</b><br>Best: <b>${best}</b><br>Try again to beat the clock!`;
+}
+function start(){
+ level=0;score=0;locked=false;
+ document.getElementById("gameArea").style.display="block";
+ document.getElementById("end").classList.remove("show");
+ startLevel();
+}
+document.getElementById("again").onclick=start;
+start();
+</script>
+    <script src="../../player-tracker.js"></script>
+</body>
+</html>

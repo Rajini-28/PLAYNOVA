@@ -1,0 +1,348 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#001a35">
+
+    <title>PLAYNOVA | Play • Explore • Enjoy</title>
+
+    <meta name="description" content="Enter PLAYNOVA, a magical world of puzzles, arcade games and brain challenges.">
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- BACKGROUND DECORATIONS -->
+    <div class="space-background" aria-hidden="true">
+        <div class="stars"></div>
+        <div class="glow-orb orb-one"></div>
+        <div class="glow-orb orb-two"></div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="navbar">
+
+        <a href="#home" class="logo">
+            <span class="logo-icon">🎮</span>
+            PLAY<span class="logo-highlight">NOVA</span>
+        </a>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="#home" class="nav-link active">⌂ Home</a>
+            <a href="#games" class="nav-link">🎮 Games</a>
+            <a href="#categories" class="nav-link">▦ Categories</a>
+            <a href="#about" class="nav-link">ⓘ About</a>
+            <a href="#contact" class="nav-link">✉ Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+<button class="profile-btn" id="profileBtn" aria-label="Open player profile" title="Player Profile">👤</button>
+
+            <button class="menu-btn" id="menuBtn" aria-label="Open menu">
+                ☰
+            </button>
+
+        </div>
+
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main id="home">
+
+        <!-- HERO SECTION -->
+        <section class="hero-section">
+
+            <!-- LEFT MASCOT: ASTRONAUT CAT -->
+            <div class="hero-mascot mascot-left">
+                <img
+                    src="assets/images/mascots/cat.png"
+                    alt="Cute astronaut cat mascot"
+                    class="mascot-image"
+                >
+            </div>
+
+            <!-- LEFT FLOATING DECORATION -->
+            <div class="floating-decoration decoration-left" aria-hidden="true">
+                🎮
+            </div>
+
+            <!-- HERO CONTENT -->
+            <div class="hero-content">
+
+                <p class="welcome-text">
+                    <span></span>
+                    WELCOME TO PLAYNOVA
+                    <span></span>
+                </p>
+
+                <h1 class="hero-title">
+                    PLAY<span>NOVA</span>
+                </h1>
+
+                <h2 class="hero-tagline">
+                    Play <span>•</span> Explore <span>•</span> Enjoy
+                </h2>
+
+                <p class="hero-description">
+                    Step into a world of endless fun and
+                    exciting games!
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="#games" class="button button-primary">
+                        <span>▶</span> Start Playing
+                    </a>
+
+                    <a href="#categories" class="button button-outline">
+                        Explore More <span>→</span>
+                    </a>
+
+                </div>
+
+                <!-- WEBSITE STATS -->
+                <div class="hero-stats">
+
+                    <div class="stat">
+                        <span class="stat-icon">⭐</span>
+                        <div>
+                            <strong>12+</strong>
+                            <small>Exciting Games</small>
+                        </div>
+                    </div>
+
+                    <div class="stat">
+                        <span class="stat-icon">🎮</span>
+                        <div>
+                            <strong>04</strong>
+                            <small>Game Categories</small>
+                        </div>
+                    </div>
+
+                    <div class="stat">
+                        <span class="stat-icon">🏆</span>
+                        <div>
+                            <strong>100%</strong>
+                            <small>Pure Fun</small>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- RIGHT MASCOT: WIZARD -->
+            <div class="hero-mascot mascot-right">
+                <img
+                    src="assets/images/mascots/wizard.png"
+                    alt="Cute magical wizard mascot"
+                    class="mascot-image"
+                >
+            </div>
+
+            <!-- MAGICAL DECORATIONS -->
+            <div class="floating-star star-one">⭐</div>
+            <div class="floating-star star-two">✨</div>
+            <div class="floating-star star-three">⭐</div>
+
+        </section>
+
+        <!-- POPULAR GAMES -->
+        <section class="games-section" id="games">
+
+            <div class="section-heading">
+
+                <div class="heading-content">
+                    <h2>🎮 Popular <span>Games</span></h2>
+                    <p>Choose a challenge and make your next high score.</p>
+                </div>
+
+                <a href="#categories" class="view-all-btn">
+                    View All Games →
+                </a>
+
+            </div>
+
+            <!-- GAME FILTERS -->
+            <div class="game-filters" id="gameFilters">
+
+                <button class="filter-btn active" data-category="all">
+                    All Games
+                </button>
+
+                <button class="filter-btn" data-category="puzzle">
+                    🧩 Puzzle
+                </button>
+
+                <button class="filter-btn" data-category="hidden">
+                    🔎 Hidden Objects
+                </button>
+
+                <button class="filter-btn" data-category="arcade">
+                    🕹️ Arcade
+                </button>
+
+                <button class="filter-btn" data-category="brain">
+                    🧠 Brain Games
+                </button>
+
+            </div>
+
+            <!-- JAVASCRIPT DISPLAYS 12 GAME CARDS HERE -->
+            <div class="game-grid" id="gameGrid">
+
+                <div class="loading-games">
+                    ✨ Preparing your magical games...
+                </div>
+
+            </div>
+
+            <p class="no-results" id="noResults" hidden>
+                No games found. Try another search! 🔍
+            </p>
+
+        </section>
+
+        <!-- CATEGORIES -->
+        <section class="categories-section" id="categories">
+
+            <div class="section-title">
+                <p class="small-heading">FIND YOUR ADVENTURE</p>
+                <h2>Explore <span>Categories</span></h2>
+                <p>Four magical worlds. Twelve exciting challenges.</p>
+            </div>
+
+            <div class="category-grid">
+
+                <article class="category-card" data-category="puzzle">
+                    <span class="category-icon">🧩</span>
+                    <h3>Puzzle Games</h3>
+                    <p>3 exciting games</p>
+                    <button class="category-open" data-category="puzzle">
+                        Explore →
+                    </button>
+                </article>
+
+                <article class="category-card" data-category="hidden">
+                    <span class="category-icon">🔎</span>
+                    <h3>Hidden Objects</h3>
+                    <p>3 exciting games</p>
+                    <button class="category-open" data-category="hidden">
+                        Explore →
+                    </button>
+                </article>
+
+                <article class="category-card" data-category="arcade">
+                    <span class="category-icon">🕹️</span>
+                    <h3>Arcade Games</h3>
+                    <p>3 exciting games</p>
+                    <button class="category-open" data-category="arcade">
+                        Explore →
+                    </button>
+                </article>
+
+                <article class="category-card" data-category="brain">
+                    <span class="category-icon">🧠</span>
+                    <h3>Brain Games</h3>
+                    <p>3 exciting games</p>
+                    <button class="category-open" data-category="brain">
+                        Explore →
+                    </button>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- ABOUT -->
+        <section class="about-section" id="about">
+
+            <div class="about-content">
+                <p class="small-heading">WELCOME TO OUR WORLD</p>
+                <h2>Where Every Click Begins an Adventure!</h2>
+
+                <p>
+                    PLAYNOVA brings together puzzles, hidden object
+                    adventures, arcade challenges and brain games
+                    in one magical gaming destination.
+                </p>
+
+                <a href="#games" class="button button-primary">
+                    Discover Games →
+                </a>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- PLAYER PROFILE DASHBOARD -->
+    <div class="profile-modal" id="profileModal" aria-hidden="true">
+        <div class="profile-backdrop" data-close-profile></div>
+        <section class="profile-panel" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
+            <button class="profile-close" id="closeProfile" aria-label="Close profile">✕</button>
+            <div class="profile-heading">
+                <div class="profile-avatar">🎮</div>
+                <div>
+                    <p class="profile-eyebrow">PLAYER DASHBOARD</p>
+                    <h2 id="profileTitle">Welcome, Player!</h2>
+                    <p id="profileSubtitle">Your adventure starts here.</p>
+                </div>
+            </div>
+            <div class="profile-stats">
+                <article><strong id="profileGamesPlayed">0</strong><span>Games played</span></article>
+                <article><strong id="profileTotalScore">0</strong><span>Total best score</span></article>
+                <article><strong id="profileLevels">0</strong><span>Levels completed</span></article>
+                <article><strong id="profileAchievements">0</strong><span>Games completed</span></article>
+            </div>
+            <div class="profile-section">
+                <div class="profile-section-title"><h3>▶ Continue Playing</h3></div>
+                <div id="continuePlaying" class="profile-empty">Play a game and it will appear here.</div>
+            </div>
+            <div class="profile-section">
+                <div class="profile-section-title"><h3>Recently Played</h3></div>
+                <div id="recentGames" class="profile-empty">No games played yet. Your game history will appear here!</div>
+            </div>
+            <div class="profile-section">
+                <div class="profile-section-title"><h3>🏆 Your Best Scores</h3></div>
+                <div id="bestScores" class="profile-empty">Your best scores will appear here after you play.</div>
+            </div>
+            <p class="profile-note">Your game history is saved in this browser. No account or login needed.</p>
+        </section>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer" id="contact">
+
+        <a href="#home" class="logo">
+            🎮 PLAY<span class="logo-highlight">NOVA</span>
+        </a>
+
+        <p>Play • Explore • Enjoy</p>
+
+        <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#games">Games</a>
+            <a href="#categories">Categories</a>
+            <a href="#about">About</a>
+        </div>
+
+        <p class="copyright">
+            © 2026 PLAYNOVA. All Rights Reserved. 💙
+        </p>
+
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+</html>
