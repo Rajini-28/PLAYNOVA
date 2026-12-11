@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lost in Space | PLAYNOVA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:25px;min-height:100vh;font-family:Arial,sans-serif;color:#f3f1ff;background:radial-gradient(ellipse at top,#29265e,#090d24 70%)}
+header,.panel{max-width:950px;margin:auto}
+header{display:flex;justify-content:space-between;margin-bottom:25px}
+a{color:#a9a4ff;text-decoration:none}
+.panel{background:#171b3beF;border:1px solid #6665b9;border-radius:22px;padding:24px;box-shadow:0 15px 50px #0008}
+h1{color:#c2baff;text-shadow:0 0 18px #8377ff}
+.stats{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:18px 0}
+.stat{background:#292b57;padding:12px 18px;border-radius:12px}
+.targets{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.target{background:#30345f;border:1px solid #7775ba;padding:10px 14px;border-radius:12px}
+.target.found{opacity:.4;text-decoration:line-through}
+.scene{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;padding:18px;border-radius:18px;background:linear-gradient(145deg,#171d46,#352d65);border:2px solid #7773d7}
+.item{min-height:76px;border:1px solid #7775bd;border-radius:14px;background:#aaa5ff18;color:white;font-size:32px;cursor:pointer;transition:.2s}
+.item:hover{transform:scale(1.06);background:#aaa5ff38}
+.item.found{opacity:.2;cursor:default}
+button.action{border:0;border-radius:12px;padding:12px 18px;margin:6px;background:#a59aff;color:#161333;font-weight:bold;cursor:pointer}
+button.secondary{background:#34375f;color:white}
+#message{min-height:25px;color:#c9c3ff}
+@media(max-width:600px){body{padding:12px}.panel{padding:15px}.scene{grid-template-columns:repeat(4,1fr);gap:7px;padding:10px}.item{min-height:62px;font-size:27px}}
+</style>
+</head>
+<body>
+<header><a href="../../index.html#games">← PLAYNOVA Home</a><strong>🚀 LOST IN SPACE</strong></header>
+<main class="panel">
+<h1>🌌 Lost in Space</h1>
+<p>Your spaceship is full of mysterious objects. Find the missing equipment to escape!</p>
+<div class="stats">
+<div class="stat">Level: <b id="level">1</b>/9</div>
+<div class="stat">Score: <b id="score">0</b></div>
+<div class="stat">Time: <b id="time">60</b>s</div>
+<div class="stat">Best: <b id="best">0</b></div>
+</div>
+<h3>🛰️ Mission checklist:</h3>
+<div class="targets" id="targets"></div>
+<div class="scene" id="scene"></div>
+<p id="message">Find the missing equipment before oxygen runs out!</p>
+<button class="action" onclick="hint()">💡 Hint (-5 points)</button>
+<button class="action secondary" onclick="start()">↻ Restart level</button>
+<button class="action secondary" onclick="nextLevel()" id="next" hidden>Next level →</button>
+<p id="progress">Progress: 0</p>
+</main>
+<script>
+const levels=[
+{t:[["Oxygen Tank","🫧"],["Space Helmet","🪖"],["Rocket","🚀"]],d:["🌙","⭐","🪐","👽","🛸","☄️","🌍","🔭","🛰️","🧑‍🚀","💫","🌟","🧤","🔋","📡"]},
+{t:[["Alien","👽"],["Satellite","🛰️"],["Battery","🔋"]],d:["🌙","⭐","🪐","🚀","🛸","☄️","🌍","🔭","🧑‍🚀","💫","🌟","🧤","📡","🪖","🫧"]},
+{t:[["Telescope","🔭"],["UFO","🛸"],["Glove","🧤"]],d:["🌙","⭐","🪐","👽","🚀","☄️","🌍","🛰️","🧑‍🚀","💫","🌟","🔋","📡","🪖","🫧"]},
+{t:[["Oxygen Tank","🫧"],["Alien","👽"],["Rocket","🚀"],["Satellite","🛰️"]],d:["🌙","⭐","🪐","🛸","☄️","🌍","🔭","🧑‍🚀","💫","🌟","🧤","🔋","📡","🪖","🪨","🌠"]},
+{t:[["Space Helmet","🪖"],["Telescope","🔭"],["Battery","🔋"],["UFO","🛸"]],d:["🌙","⭐","🪐","👽","🚀","☄️","🌍","🛰️","🧑‍🚀","💫","🌟","🧤","📡","🫧","🪨","🌠"]},
+{t:[["Glove","🧤"],["Rocket","🚀"],["Alien","👽"],["Oxygen Tank","🫧"],["Satellite","🛰️"]],d:["🌙","⭐","🪐","🛸","☄️","🌍","🔭","🧑‍🚀","💫","🌟","🔋","📡","🪖","🪨","🌠","🛰️"]},
+{t:[["UFO","🛸"],["Telescope","🔭"],["Space Helmet","🪖"],["Battery","🔋"],["Rocket","🚀"]],d:["🌙","⭐","🪐","👽","☄️","🌍","🛰️","🧑‍🚀","💫","🌟","🧤","📡","🫧","🪨","🌠","🪐"]},
+{t:[["Alien","👽"],["Glove","🧤"],["Satellite","🛰️"],["Oxygen Tank","🫧"],["UFO","🛸"],["Telescope","🔭"]],d:["🌙","⭐","🪐","🚀","☄️","🌍","🧑‍🚀","💫","🌟","🔋","📡","🪖","🪨","🌠","🛸","🌌"]},
+{t:[["Rocket","🚀"],["Battery","🔋"],["Space Helmet","🪖"],["Alien","👽"],["Glove","🧤"],["Satellite","🛰️"]],d:["🌙","⭐","🪐","🛸","☄️","🌍","🔭","🧑‍🚀","💫","🌟","📡","🫧","🪨","🌠","🌌","☀️"]}
+];
+let level=0,score=0,remaining=65,timer=null,found=[],items=[],locked=false;
+const $=id=>document.getElementById(id),key="lostInSpaceBest";
+$("best").textContent=localStorage.getItem(key)||0;
+function start(){
+clearInterval(timer);remaining=Math.max(35,65-level*4);found=[];locked=false;
+$("level").textContent=level+1;$("time").textContent=remaining;$("next").hidden=true;
+$("message").textContent="Find the missing equipment before oxygen runs out!";
+const data=levels[level];items=[...data.t.map(x=>({emoji:x[1],target:true,name:x[0]})),...data.d.map(x=>({emoji:x,target:false}))];
+items.sort(()=>Math.random()-.5);
+$("targets").innerHTML=data.t.map((x,i)=>`<span class="target" id="target${i}">${x[1]} ${x[0]}</span>`).join("");
+$("scene").innerHTML=items.map((x,i)=>`<button class="item" onclick="choose(${i})">${x.emoji}</button>`).join("");
+update();
+timer=setInterval(()=>{remaining--;$("time").textContent=remaining;if(remaining<=0){clearInterval(timer);locked=true;$("message").textContent="🛑 Oxygen low! Mission failed. Restart to try again."}},1000);
+}
+function choose(i){
+if(locked||items[i].done)return;
+const item=items[i],button=document.querySelectorAll(".item")[i];
+if(!item.target){button.animate([{transform:"rotate(-5deg)"},{transform:"rotate(5deg)"},{transform:"rotate(0)"}],180);$("message").textContent="Wrong equipment! Search the ship again.";return}
+item.done=true;button.classList.add("found");button.disabled=true;
+const n=levels[level].t.findIndex(x=>x[1]===item.emoji);
+found.push(item.emoji);$("target"+n).classList.add("found");
+score+=level<3?10:level<6?20:30;$("score").textContent=score;update();
+if(found.length===levels[level].t.length){
+clearInterval(timer);locked=true;score+=remaining;$("score").textContent=score;
+$("message").textContent="🚀 Mission successful! You repaired the spaceship!";
+let best=Number(localStorage.getItem(key)||0);if(score>best){localStorage.setItem(key,score);$("best").textContent=score}
+$("next").hidden=false;
+}
+}
+function update(){$("progress").textContent=`Equipment found: ${found.length} / ${levels[level].t.length}`}
+function hint(){if(locked)return;score=Math.max(0,score-5);$("score").textContent=score;let x=items.find(x=>x.target&&!x.done);if(x)$("message").textContent="💡 Search for "+x.name+" "+x.emoji}
+function nextLevel(){if(level<8){level++;start()}else{$("message").textContent="🏆 All 9 space missions completed!";$("next").hidden=true}}
+start();
+</script>
+    <script src="../../player-tracker.js"></script>
+</body>
+</html>
